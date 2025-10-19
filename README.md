@@ -52,7 +52,6 @@ By completing this project, you will:
 | **Listing Detailed View** | Complete property details with images and booking form |
 | **Simple Checkout View** | Streamlined payment and booking confirmation |
 
-
 ---
 
 # 2. 🎨 More UI/UX Design Planning (Figma Exploration)
@@ -70,47 +69,102 @@ By completing this project, you will:
 - **Body Text:** Medium (500), 16px  
 - **Secondary Text:** Book (400), 14px  
 
+---
 
-# 3. 👥 Project Roles and Responsibilities
+# 3. 👥 Team Roles
 
-| Role | Responsibilities |
-|------|------------------|
-| **Project Manager** | Oversees timeline, coordinates team, manages deliverables |
-| **Frontend Developers** | Implements UI components, ensures responsive design |
-| **Backend Developers** | Builds APIs, manages database, implements business logic |
-| **Designers** | Creates mockups, maintains design system, ensures UX quality |
-| **QA/Testers** | Writes test cases, performs testing, reports bugs |
-| **DevOps Engineers** | Manages deployment, CI/CD pipeline, server infrastructure |
-| **Product Owner** | Defines requirements, prioritizes features, represents stakeholders |
-| **Scrum Master** | Facilitates agile processes, removes blockers, organizes meetings |
+| Role | Description |
+|------|-------------|
+| **Project Manager** | Oversees project scope, timeline, and communication across the team. |
+| **Frontend Developer** | Builds interactive UI components using React, ensuring responsive and accessible design. |
+| **Backend Developer** | Develops RESTful or GraphQL APIs, handles server logic, and integrates with the database. |
+| **Database Administrator (DBA)** | Designs and manages database schemas, ensures data consistency and security. |
+| **UI/UX Designer** | Crafts user flows, mockups, and visual designs aligned with the project’s branding. |
+| **QA Engineer** | Tests features, finds bugs, and ensures high-quality deliverables. |
+| **DevOps Engineer** | Automates deployment, manages CI/CD pipelines, and monitors app performance. |
+| **Product Owner** | Defines features, prioritizes tasks, and aligns development with business goals. |
 
 ---
 
-# 4. 🧩 UI Component Patterns
+# 4. ⚙️ Technology Stack
 
-### Planned Components
-- **Navbar**  
-  - Logo  
-  - Search bar  
-  - User navigation  
-  - Responsive menu  
-
-- **Property Card**  
-  - Property image  
-  - Basic details (price, location, rating)  
-  - Favorite button  
-  - Responsive layout  
-
-- **Footer**  
-  - Site links  
-  - Company information  
-  - Social media links  
-  - Copyright information  
-
-Each component will be designed for **reusability and consistency** across the application.  
+| Technology | Purpose |
+|-------------|----------|
+| **Django** | Backend web framework for building robust RESTful APIs. |
+| **PostgreSQL** | Relational database system for storing structured data like users, bookings, and reviews. |
+| **GraphQL** | API query language to efficiently fetch related data from multiple models. |
+| **React** | Frontend library for building dynamic, component-based user interfaces. |
+| **Docker** | Containerization tool to ensure consistent development and deployment environments. |
+| **GitHub Actions** | Automates CI/CD workflows such as testing and deployment. |
 
 ---
 
+# 5. 🗃️ Database Design
+
+### Key Entities
+
+| Entity | Key Fields | Relationships |
+|--------|-------------|----------------|
+| **User** | id, name, email, password, role | A user can list multiple properties and make multiple bookings. |
+| **Property** | id, title, description, price, location, host_id | A property belongs to a host (user). |
+| **Booking** | id, user_id, property_id, start_date, end_date, status | Each booking links a user to a property. |
+| **Review** | id, user_id, property_id, rating, comment | A review belongs to both a user and a property. |
+| **Payment** | id, booking_id, amount, status, method | Each payment is tied to one booking. |
+
+### Relationships Summary
+- One **User** → Many **Properties**  
+- One **Property** → Many **Bookings**  
+- One **Booking** → One **Payment**  
+- One **User** → Many **Reviews**  
+- One **Property** → Many **Reviews**
+
+---
+
+# 6. 🚀 Feature Breakdown
+
+| Feature | Description |
+|----------|--------------|
+| **User Management** | Enables account creation, authentication, and profile management. |
+| **Property Management** | Allows hosts to list, update, and manage property details. |
+| **Booking System** | Handles reservations, availability, and scheduling. |
+| **Review System** | Users can leave reviews and ratings for properties they’ve stayed at. |
+| **Payment Integration** | Secure online payments using integrated gateways. |
+| **Search & Filtering** | Users can find properties based on location, price, and amenities. |
+| **Admin Dashboard** | For managing users, properties, and system metrics. |
+
+---
+
+# 7. 🔒 API Security
+
+### Security Measures
+- **Authentication:** Implemented with JWT or OAuth to verify user identity.  
+- **Authorization:** Role-based access control (e.g., host vs guest).  
+- **Data Validation:** Sanitizing input to prevent SQL injection or XSS attacks.  
+- **Rate Limiting:** Protects APIs from abuse or DDoS attempts.  
+- **HTTPS Encryption:** Ensures secure communication between client and server.
+
+### Importance
+Security ensures **user trust** by protecting sensitive data such as payment details and personal information. It also prevents unauthorized actions like tampering with bookings or accessing restricted resources.
+
+---
+
+# 8. ⚙️ CI/CD Pipeline
+
+### What is CI/CD?
+CI/CD (Continuous Integration and Continuous Deployment) automates the process of integrating code changes, running tests, and deploying updates to production.  
+
+### Why It Matters
+It ensures:
+- Faster, more reliable deployments  
+- Early detection of bugs  
+- Consistency across environments  
+
+### Tools
+- **GitHub Actions** – Automates tests and deployments after each commit.  
+- **Docker** – Creates isolated app environments for consistency.  
+- **Render / AWS / Vercel** – For continuous deployment and hosting.  
+
+---
 
 # ⚙️ Project Setup & Installation
 
@@ -120,3 +174,4 @@ Follow these steps to set up the project locally:
 ```bash
 git clone https://github.com/<your-username>/airbnb-clone-project.git
 cd airbnb-clone-project
+
